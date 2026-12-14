@@ -16,3 +16,12 @@ https://raw.githubusercontent.com/oeaf/video-scrub/main/video-scrub-skill.zip
 - 验收：源片元数据字符串在输出文件里做字节级扫描，12 道门脚本确定性检查。
 
 详细说明见仓内 `SKILL.md`（与 zip 内一致）。
+
+## 图片去元数据（image-scrub，2026-12-14 新增）
+
+同一白名单原则扩到图片：只带像素过去，EXIF/GPS/XMP/IPTC/PNG 文本块/ICC 全部不搬，清理后什么都不写回。依赖 Python 3 + Pillow。
+
+- 技能说明：`image-scrub/SKILL.md`
+- 脚本：`scripts/image-scrub.py`（inspect 看源图带了什么 / run 清理+验收一条龙 / verify 单独验收）
+- 验收同视频：源图元数据字符串字节级扫描 + EXIF 为空 + 无 XMP/IPTC/ICC/文本块 + 尺寸一致；验收不过不许发原图
+- 边界：不支持 HEIC/AVIF（先转 PNG/JPEG）；JPEG 重编码有损（quality keep 保量化表）；像素级水印洗不掉
